@@ -2,7 +2,7 @@
 
 Web de **NetM**, estudio de diseño y desarrollo web formado por cuatro programadores. Hacemos páginas a medida para comercios y eventos especiales, pensadas para el público que elige cada cliente.
 
-Web publicada: **https://netmsoporte.github.io/NetM/**
+Web publicada: **https://netm.es/** (dominio comprado en DonDominio; la dirección antigua https://netmsoporte.github.io/NetM/ redirige sola)
 
 ## Qué hay dentro
 
@@ -29,7 +29,7 @@ La web se sirve con **GitHub Pages** desde la rama `main` (carpeta raíz). Cada 
 ## Puesta en marcha (una sola vez)
 
 1. **Formulario de contacto (Google Apps Script).** El código está en `apps-script/` y está publicado como aplicación web en la cuenta netmsoporte («Ejecutar como: yo», «Acceso: cualquier usuario»). Su dirección `/exec` va en `FORM_ENDPOINT`, al principio de `js/form.js`. Si se cambia el código, hay que publicar una versión nueva de la misma implementación para que la dirección no cambie.
-2. **Comentarios (Firebase).** Sigue los pasos del principio de `js/comments-config.js`: crear el proyecto, activar el inicio de sesión con Google, crear Firestore, pegar `firestore.rules` y copiar la configuración. En *Authentication → Settings → Authorized domains* añade `netmsoporte.github.io`.
+2. **Comentarios (Firebase).** Sigue los pasos del principio de `js/comments-config.js`: crear el proyecto, activar el inicio de sesión con Google, crear Firestore, pegar `firestore.rules` y copiar la configuración. En *Authentication → Settings → Authorized domains* añade `netm.es` y `www.netm.es` (y también en la clave de Google Cloud → Credenciales → Browser key, apartado «Sitios web»).
 
 ## Cómo cambiar cosas
 
