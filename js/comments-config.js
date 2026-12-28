@@ -17,10 +17,10 @@
   const NetM = (window.NetM = window.NetM || {});
 
   NetM.FIREBASE_CONFIG = {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    appId: ''
+    apiKey: 'AIzaSyCVqp2qRrZo9VGNZkjBfq6CMmlm0n8IPwA',
+    authDomain: 'netm-f6c44.firebaseapp.com',
+    projectId: 'netm-f6c44',
+    appId: '1:785401177565:web:d24b582fd939c6a994c234'
   };
 
   // Cuenta que puede borrar cualquier comentario. Si se cambia, hay que cambiarla también en firestore.rules.
