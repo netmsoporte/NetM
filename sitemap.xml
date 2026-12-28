@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas de la web para Google (se entrega en Search Console). Cada idioma es ?lang=en / ?lang=eu. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/?lang=eu</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/proyectos.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/proyectos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/proyectos.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/proyectos.html?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/proyectos.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/proyectos.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/proyectos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/proyectos.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/proyectos.html?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/proyectos.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/proyectos.html?lang=eu</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/proyectos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/proyectos.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/proyectos.html?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/proyectos.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/legal.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/legal.html?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/legal.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/legal.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/legal.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/legal.html?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/legal.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://netmsoporte.github.io/NetM/legal.html?lang=eu</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://netmsoporte.github.io/NetM/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netmsoporte.github.io/NetM/legal.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://netmsoporte.github.io/NetM/legal.html?lang=eu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netmsoporte.github.io/NetM/legal.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.3</priority>
+  </url>
+</urlset>
