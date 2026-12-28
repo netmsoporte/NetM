@@ -372,6 +372,10 @@
           <button id="comment-open" type="button" class="reveal mt-10 inline-flex items-center gap-3 bg-aqua px-6 py-4 font-semibold text-ink transition-colors hover:bg-ice" aria-haspopup="dialog" data-i18n-html="reviews.cta">
             Dejar un comentario <span class="arrow" aria-hidden="true">→</span>
           </button>
+          <!-- Para entrar sin publicar nada: lo usa sobre todo el admin para poder borrar comentarios. -->
+          <p id="comment-sign-in-row" class="mt-5 text-sm" hidden>
+            <button id="comment-sign-in" type="button" class="comment-action label" data-i18n="reviews.signIn">Iniciar sesión con Google</button>
+          </p>
           <p id="comment-session" class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mute" hidden>
             <span data-i18n="reviews.session">Sesión iniciada como</span>
             <span id="comment-session-name" class="font-semibold text-ice"></span>
@@ -409,14 +413,14 @@
       <div class="mx-auto grid max-w-[110rem] gap-14 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-5">
           <p class="reveal label mb-5 text-brandsoft" data-i18n="about.label">Quiénes somos</p>
-          <h2 id="nosotros-titulo" class="reveal font-display text-[clamp(2.6rem,5.5vw,5.2rem)] font-black leading-[1.02]" data-i18n="about.title">Cuatro estudiantes pisando fuerte.</h2>
-          <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-ice/90" data-i18n="about.lead">NetM somos un grupo de cuatro estudiantes que hemos entrado con fuerza en el desarrollo web. Nos une una misma idea: que cada página sea única, como el negocio o el evento que hay detrás.</p>
+          <h2 id="nosotros-titulo" class="reveal font-display text-[clamp(2.6rem,5.5vw,5.2rem)] font-black leading-[1.02]" data-i18n="about.title">Cuatro programadores pisando fuerte.</h2>
+          <p class="reveal mt-6 max-w-lg text-lg leading-relaxed text-ice/90" data-i18n="about.lead">NetM somos un grupo de cuatro programadores que hemos entrado con fuerza en el desarrollo web. Nos une una misma idea: que cada página sea única, como el negocio o el evento que hay detrás.</p>
 
           <div class="reveal team-mark mt-12" aria-hidden="true">
             <span class="team-number font-display">4</span>
             <span class="team-dots"><span>H</span><span>I</span><span>O</span><span>A</span></span>
           </div>
-          <p class="reveal label mt-4 text-mute" data-i18n="about.team">Estudiantes · un mismo estudio</p>
+          <p class="reveal label mt-4 text-mute" data-i18n="about.team">Programadores · un mismo estudio</p>
         </div>
 
         <div class="lg:col-span-6 lg:col-start-7 lg:pt-16">

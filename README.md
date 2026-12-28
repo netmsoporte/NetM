@@ -1,6 +1,6 @@
 # NetM
 
-Web de **NetM**, estudio de diseño y desarrollo web formado por cuatro estudiantes. Hacemos páginas a medida para comercios y eventos especiales, pensadas para el público que elige cada cliente.
+Web de **NetM**, estudio de diseño y desarrollo web formado por cuatro programadores. Hacemos páginas a medida para comercios y eventos especiales, pensadas para el público que elige cada cliente.
 
 Web publicada: **https://netmsoporte.github.io/NetM/**
 

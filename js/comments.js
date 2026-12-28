@@ -27,6 +27,7 @@
     'resource-exhausted': 'c.err.quota',
     unauthenticated: 'c.err.session'
   };
+  const CANCELLED_CODES = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'];
   // "Permiso denegado" significa cosas distintas según lo que se intentaba hacer.
   const DENIED_KEYS = { save: 'c.err.denied', edit: 'c.editExpired', delete: 'c.err.deleteDenied', load: 'c.err.readDenied' };
   const FALLBACK_KEYS = { signIn: 'c.signInError', save: 'c.saveError', edit: 'c.saveError', delete: 'c.deleteError', load: 'c.loadError' };
@@ -160,6 +161,7 @@
   function renderSession() {
     const session = $('#comment-session');
     session.hidden = !state.user;
+    $('#comment-sign-in-row').hidden = Boolean(state.user);
     if (!state.user) return;
     $('#comment-session-name').textContent = state.user.displayName || state.user.email || t('c.anonymous');
     $('#comment-session-admin').hidden = !state.isAdmin;
@@ -233,7 +235,24 @@
       state.user = (credential && credential.user) || state.auth.currentUser;
     } catch (error) {
       console.error('Error al iniciar sesión con Google:', error);
-      throw new ShownError(explainError(error, 'signIn'));
+      const shown = new ShownError(explainError(error, 'signIn'));
+      shown.code = error && error.code;
+      throw shown;
+    }
+  }
+
+  // Entrar sin publicar nada (sobre todo para que el admin pueda borrar comentarios).
+  async function signInOnly() {
+    const button = $('#comment-sign-in');
+    button.disabled = true;
+    try {
+      await signIn();
+      setBoxState('');
+    } catch (error) {
+      // Cerrar la ventana de Google es una decisión del visitante, no un error que haya que explicar.
+      if (!CANCELLED_CODES.includes(error.code)) setBoxState(error.message);
+    } finally {
+      button.disabled = false;
     }
   }
 
@@ -328,6 +347,7 @@
       updateSubmitLabel();
     });
     $('#comment-sign-out').addEventListener('click', () => state.auth.signOut());
+    $('#comment-sign-in').addEventListener('click', signInOnly);
   }
 
   async function initComments() {
