@@ -1,26 +1,20 @@
 // Formulario de contacto: se abre en una ventana grande en el centro de la pantalla y cada envío llega
-// por correo a NetM a través de FormSubmit (formsubmit.co), con la foto adjunta si se ha añadido una.
-// Cuando FormSubmit confirma que el correo ha llegado, aparece el aviso de "petición enviada".
-//
-// Puesta en marcha (una sola vez):
-//   1. Escribe el correo de NetM en NETM_EMAIL.
-//   2. Publica la web y envía el formulario una vez: FormSubmit manda a ese correo un email
-//      "Activate Form". Pulsa el botón de activar. Desde entonces cada envío llega a la bandeja.
-//   3. (Opcional) En ese email de activación viene un código aleatorio: si lo pones en lugar del
-//      correo, la dirección deja de verse en el código de la web.
+// por correo a netmsoporte@gmail.com, con la foto adjunta si se ha añadido una.
+// El correo lo envía un pequeño programa de Google Apps Script de la propia cuenta de NetM (código en
+// apps-script/Codigo.gs). Cuando confirma que el correo ha salido, aparece el aviso de "petición enviada".
 (function () {
   const NetM = (window.NetM = window.NetM || {});
-  const NETM_EMAIL = 'netmsoporte@gmail.com';
-  const FORM_ENDPOINT = NETM_EMAIL ? `https://formsubmit.co/ajax/${encodeURIComponent(NETM_EMAIL)}` : '';
-  const FORM_TIMEOUT_MS = 15000;
+  // Dirección de la aplicación web de Apps Script (Implementar → Gestionar implementaciones → URL).
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwo-xVavDKBYxDY6E28qXD9xVdr5lATrgbYqHcP1izoeWJhCfCChEuBissvzxCLVF7Opg/exec';
+  const FORM_TIMEOUT_MS = 30000;
   // Con foto el envío tarda más: se sube el archivo entero.
-  const FORM_TIMEOUT_PHOTO_MS = 45000;
+  const FORM_TIMEOUT_PHOTO_MS = 60000;
   const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
   const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
   // Al pulsar "Salir" sin una web anterior a la que volver, se lleva al visitante aquí.
   const EXIT_URL = 'https://www.google.com';
-  // Los correos llegan siempre en español, sea cual sea el idioma de la web.
-  const FORM_TYPES = { comercio: 'Comercio', evento: 'Evento especial' };
+  // Códigos de error que devuelve apps-script/Codigo.gs y el tipo de aviso que corresponde a cada uno.
+  const SERVER_ERRORS = { invalid: 'invalidData', photo: 'photoServer', quota: 'quota', tooMany: 'tooMany', server: 'server' };
 
   function showFormStatus(message, isError = false) {
     const status = NetM.$('#form-status');
@@ -47,21 +41,28 @@
     return '';
   }
 
-  function buildPayload(data, reference, photo) {
-    const tipo = FORM_TYPES[data.get('tipo')] || data.get('tipo');
-    const payload = new FormData();
-    payload.append('_subject', `Nueva solicitud web NetM: ${tipo} — ${data.get('nombre')}`);
-    payload.append('_template', 'table');
-    payload.append('_captcha', 'false');
-    payload.append('Nombre', data.get('nombre'));
-    payload.append('email', data.get('email'));
-    payload.append('Tipo de web', tipo);
-    payload.append('Página de referencia', reference || '(ninguna)');
-    payload.append('Idea', data.get('mensaje') || '(sin detalles)');
-    payload.append('Idioma de la web', NetM.lang === 'en' ? 'Inglés' : 'Español');
-    payload.append('Consentimiento', 'Acepta que NetM use sus datos para responder');
-    if (photo) payload.append('attachment', photo, photo.name);
-    return payload;
+  // La foto viaja dentro del JSON, en base64 (sin el prefijo "data:...;base64,").
+  function readPhoto(photo) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ nombre: photo.name, tipo: photo.type, base64: String(reader.result).split(',')[1] || '' });
+      reader.onerror = () => reject(new SendError('photoRead', reader.error ? reader.error.message : ''));
+      reader.readAsDataURL(photo);
+    });
+  }
+
+  // Lo que recibe apps-script/Codigo.gs: el correo se redacta allí, siempre en español.
+  async function buildPayload(data, reference, photo) {
+    return JSON.stringify({
+      tipo: data.get('tipo'),
+      nombre: String(data.get('nombre') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      referencia: reference,
+      mensaje: String(data.get('mensaje') || '').trim(),
+      idioma: NetM.lang,
+      web: data.get('web') || '',
+      foto: photo ? await readPhoto(photo) : null
+    });
   }
 
   // ── Foto adjunta ──────────────────────────────────────────────────────────
@@ -160,9 +161,9 @@
     if (!navigator.onLine) throw new SendError('offline');
     let response;
     try {
+      // Sin cabeceras propias: así el navegador no hace la consulta previa (CORS) que Apps Script no admite.
       response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
         body: payload,
         signal: AbortSignal.timeout(hasPhoto ? FORM_TIMEOUT_PHOTO_MS : FORM_TIMEOUT_MS)
       });
@@ -170,15 +171,14 @@
       if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new SendError(hasPhoto ? 'timeoutPhoto' : 'timeout');
       throw new SendError('network', error.message);
     }
-    const result = await response.json().catch(() => ({}));
-    const message = String(result.message || '');
-    if (response.ok && String(result.success) === 'true') return;
-    // FormSubmit responde 200 con success "false" y este aviso mientras el formulario no se ha activado.
-    if (/activat/i.test(message)) throw new SendError('activation', message);
     if (response.status === 413) throw new SendError('tooLarge');
     if (response.status === 429) throw new SendError('tooMany');
     if (response.status >= 500) throw new SendError('server', `HTTP ${response.status}`);
-    throw new SendError('rejected', message || `HTTP ${response.status}`);
+    // Si Apps Script no devuelve JSON (página de Google de error o de permisos), el programa no está bien publicado.
+    const result = await response.json().catch(() => null);
+    if (!result) throw new SendError('notReady', `HTTP ${response.status}`);
+    if (result.success === true) return;
+    throw new SendError(SERVER_ERRORS[result.code] || 'rejected', String(result.message || result.code || ''));
   }
 
   function describeSendError(error) {
@@ -246,7 +246,7 @@
       submit.disabled = true;
       showFormStatus(NetM.t('form.sending'));
       try {
-        await postForm(buildPayload(data, checked.reference, checked.photo), Boolean(checked.photo));
+        await postForm(await buildPayload(data, checked.reference, checked.photo), Boolean(checked.photo));
         form.reset();
         clearPhoto();
         updateCounter();

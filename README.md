@@ -17,6 +17,7 @@ Web publicada: **https://netmsoporte.github.io/NetM/**
 | `js/proyectos-data.js` | Lista de proyectos que salen en la galería |
 | `js/adsense-data.js` | Webs que salen en el desplegable AdSense de la portada |
 | `firestore.rules` | Reglas de seguridad de los comentarios (se pegan en Firebase) |
+| `apps-script/` | Programa de Google Apps Script que envía el formulario de contacto a netmsoporte@gmail.com |
 
 Es una web estática: HTML, CSS y JavaScript sin compilar. Funciona abriendo `index.html` con doble clic, salvo el inicio de sesión con Google de los comentarios, que necesita estar publicada.
 
@@ -26,7 +27,7 @@ La web se sirve con **GitHub Pages** desde la rama `main` (carpeta raíz). Cada 
 
 ## Puesta en marcha (una sola vez)
 
-1. **Formulario de contacto (FormSubmit).** Envía el formulario una vez desde la web publicada. Llegará a netmsoporte@gmail.com un correo «Activate Form»: púlsalo y desde entonces cada mensaje llegará a la bandeja. Más detalles al principio de `js/form.js`.
+1. **Formulario de contacto (Google Apps Script).** El código está en `apps-script/` y está publicado como aplicación web en la cuenta netmsoporte («Ejecutar como: yo», «Acceso: cualquier usuario»). Su dirección `/exec` va en `FORM_ENDPOINT`, al principio de `js/form.js`. Si se cambia el código, hay que publicar una versión nueva de la misma implementación para que la dirección no cambie.
 2. **Comentarios (Firebase).** Sigue los pasos del principio de `js/comments-config.js`: crear el proyecto, activar el inicio de sesión con Google, crear Firestore, pegar `firestore.rules` y copiar la configuración. En *Authentication → Settings → Authorized domains* añade `netmsoporte.github.io`.
 
 ## Cómo cambiar cosas
