@@ -1,7 +1,7 @@
-// Paleta y tipografías de NetM para Tailwind (se carga justo después del CDN de Tailwind).
-// Red de seguridad: el texto del hero nunca queda oculto si GSAP no llega a cargar.
-setTimeout(function () { document.documentElement.classList.remove('pre-intro'); }, 3000);
-if (window.tailwind) tailwind.config = {
+// Paleta y tipografías de NetM para Tailwind. El CSS se genera con `npm run build:css` y se guarda en
+// css/tailwind.css, que es el que cargan las páginas: hay que volver a generarlo tras añadir clases nuevas.
+module.exports = {
+  content: ['./*.html', './js/**/*.js'],
   theme: {
     extend: {
       colors: {

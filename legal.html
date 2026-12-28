@@ -12,14 +12,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="js/intro-fallback.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="js/interface.js"></script>
   <script defer src="js/legal.js"></script>
 
   <link rel="stylesheet" href="css/base.css">
+  <!-- Va al final del head, como lo ponía el CDN de Tailwind, para que sus clases manden sobre base.css. -->
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
 
 <body class="page bg-ink font-sans text-ice antialiased">
@@ -144,7 +145,7 @@
             <p>No vendemos ni cedemos tus datos. Para que la web funcione recurrimos a estos proveedores, que actúan como encargados del tratamiento o prestan el servicio técnico:</p>
             <ul>
               <li><strong>Google</strong> (Gmail, Apps Script y Firebase): envía a nuestro buzón los mensajes del formulario de contacto, gestiona el inicio de sesión con Google y guarda los comentarios.</li>
-              <li><strong>Proveedores de recursos web</strong>: Google Fonts (tipografías), Cloudflare cdnjs y jsDelivr (librerías de animación y 3D) y Tailwind CSS (estilos). Al cargar la web, tu navegador les envía tu dirección IP.</li>
+              <li><strong>Proveedores de recursos web</strong>: Google Fonts (tipografías) y Cloudflare cdnjs y jsDelivr (librerías de animación y 3D). Al cargar la web, tu navegador les envía tu dirección IP.</li>
               <li><strong>GitHub Pages</strong> (GitHub, Inc.): aloja la web y guarda registros técnicos de las visitas.</li>
             </ul>
             <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, sobre todo en Estados Unidos. Google y GitHub están adheridas al Marco de Privacidad de Datos UE-EE. UU., reconocido por la Comisión Europea.</p>
@@ -260,7 +261,7 @@
             <p>We don’t sell or share your data. To run the website we rely on these providers, who act as data processors or provide the technical service:</p>
             <ul>
               <li><strong>Google</strong> (Gmail, Apps Script and Firebase): sends contact form messages to our inbox, handles Google sign-in and stores the comments.</li>
-              <li><strong>Web resource providers</strong>: Google Fonts (typefaces), Cloudflare cdnjs and jsDelivr (animation and 3D libraries) and Tailwind CSS (styles). When the website loads, your browser sends them your IP address.</li>
+              <li><strong>Web resource providers</strong>: Google Fonts (typefaces) and Cloudflare cdnjs and jsDelivr (animation and 3D libraries). When the website loads, your browser sends them your IP address.</li>
               <li><strong>GitHub Pages</strong> (GitHub, Inc.): hosts the website and keeps technical visit logs.</li>
             </ul>
             <p>Some of these providers may process data outside the European Economic Area, mainly in the United States. Google and GitHub participate in the EU-US Data Privacy Framework recognised by the European Commission.</p>
@@ -375,7 +376,7 @@
             <p>Ez ditugu zure datuak saltzen ezta lagatzen ere. Webguneak funtziona dezan, hornitzaile hauek erabiltzen ditugu; tratamenduaren eragile gisa jarduten dute edo zerbitzu teknikoa ematen dute:</p>
             <ul>
               <li><strong>Google</strong> (Gmail, Apps Script eta Firebase): harremanetarako formularioko mezuak gure postontzira bidaltzen ditu, Googlerekin saioa hastea kudeatzen du eta iruzkinak gordetzen ditu.</li>
-              <li><strong>Web baliabideen hornitzaileak</strong>: Google Fonts (letra-tipoak), Cloudflare cdnjs eta jsDelivr (animazio eta 3D liburutegiak) eta Tailwind CSS (estiloak). Webgunea kargatzean, zure nabigatzaileak zure IP helbidea bidaltzen die.</li>
+              <li><strong>Web baliabideen hornitzaileak</strong>: Google Fonts (letra-tipoak) eta Cloudflare cdnjs eta jsDelivr (animazio eta 3D liburutegiak). Webgunea kargatzean, zure nabigatzaileak zure IP helbidea bidaltzen die.</li>
               <li><strong>GitHub Pages</strong> (GitHub, Inc.): webgunea ostatatzen du eta bisiten erregistro teknikoak gordetzen ditu.</li>
             </ul>
             <p>Hornitzaile horietako batzuek Europako Esparru Ekonomikotik kanpo trata ditzakete datuak, batez ere Estatu Batuetan. Google eta GitHub EB-AEB Datuen Pribatutasun Esparrura atxikita daude, Europako Batzordeak onartua.</p>

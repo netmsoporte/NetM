@@ -1,0 +1,11 @@
+{
+  "name": "netm-web",
+  "private": true,
+  "description": "Web de NetM. Solo hace falta Node para regenerar css/tailwind.css tras añadir clases nuevas.",
+  "scripts": {
+    "build:css": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.16"
+  }
+}

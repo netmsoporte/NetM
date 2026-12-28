@@ -12,6 +12,7 @@ Web publicada: **https://netmsoporte.github.io/NetM/**
 | `proyectos.html` | Galería de webs hechas por NetM, con scroll horizontal |
 | `legal.html` | Aviso legal, política de privacidad y política de cookies |
 | `css/base.css` | Estilos comunes a todas las páginas |
+| `css/tailwind.css` | Clases de Tailwind ya generadas (no se edita a mano: sale de `tailwind.config.js` y `css/tailwind.src.css`) |
 | `js/` | Interfaz, escena 3D, formulario, comentarios, pie de página e idiomas |
 | `js/lang/` | Textos en español (`es.js`), inglés (`en.js`) y euskera (`eu.js`) |
 | `js/proyectos-data.js` | Lista de proyectos que salen en la galería |
@@ -19,7 +20,7 @@ Web publicada: **https://netmsoporte.github.io/NetM/**
 | `firestore.rules` | Reglas de seguridad de los comentarios (se pegan en Firebase) |
 | `apps-script/` | Programa de Google Apps Script que envía el formulario de contacto a netmsoporte@gmail.com |
 
-Es una web estática: HTML, CSS y JavaScript sin compilar. Funciona abriendo `index.html` con doble clic, salvo el inicio de sesión con Google de los comentarios, que necesita estar publicada.
+Es una web estática: HTML, CSS y JavaScript sin compilar. La única excepción es `css/tailwind.css`: si se usa en el HTML o en los scripts una clase de Tailwind que no estaba, hay que regenerarlo con `npm install` (solo la primera vez) y `npm run build:css`, y subirlo junto al cambio. Funciona abriendo `index.html` con doble clic, salvo el inicio de sesión con Google de los comentarios, que necesita estar publicada.
 
 ## Publicación
 

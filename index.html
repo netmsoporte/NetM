@@ -15,8 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="js/intro-fallback.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script defer src="js/interface.js"></script>
@@ -61,6 +60,8 @@
     .enter-hint { transition: color 300ms var(--ease-out), border-color 300ms var(--ease-out); }
     @media (hover: hover) { [data-dive]:hover .enter-hint { color: #7d90ff; border-color: #7d90ff; } }
   </style>
+  <!-- Va al final del head, como lo ponía el CDN de Tailwind, para que sus clases manden sobre base.css. -->
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
 
 <body class="page bg-ink font-sans text-ice antialiased">
