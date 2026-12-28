@@ -11,7 +11,14 @@
 
 const DESTINO = 'netmsoporte@gmail.com';
 const MAX_FOTO_BYTES = 5 * 1024 * 1024;
-const TIPOS_FOTO = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+// Tipos de foto admitidos: la extensión del adjunto y los primeros bytes que debe tener el archivo
+// (se comprueban para que no pase otro tipo de archivo con el nombre de una imagen).
+const TIPOS_FOTO = {
+  'image/jpeg': { extension: 'jpg', esDeEsteTipo: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
+  'image/png': { extension: 'png', esDeEsteTipo: (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 },
+  'image/gif': { extension: 'gif', esDeEsteTipo: (b) => textoDeBytes(b, 0, 4) === 'GIF8' },
+  'image/webp': { extension: 'webp', esDeEsteTipo: (b) => textoDeBytes(b, 0, 4) === 'RIFF' && textoDeBytes(b, 8, 12) === 'WEBP' }
+};
 const TIPOS_WEB = { comercio: 'Comercio', evento: 'Evento especial' };
 const IDIOMAS = { es: 'Español', en: 'Inglés', eu: 'Euskera' };
 const LIMITES = { nombre: 120, email: 200, referencia: 300, mensaje: 5000 };
@@ -60,23 +67,38 @@ function leerDatos(evento) {
   };
 }
 
+function textoDeBytes(bytes, desde, hasta) {
+  return String.fromCharCode.apply(null, bytes.slice(desde, hasta));
+}
+
 function leerFoto(foto) {
   if (!foto) return [];
-  if (TIPOS_FOTO.indexOf(foto.tipo) === -1) throw errorConCodigo('photo', `tipo ${foto.tipo}`);
+  const tipo = TIPOS_FOTO[foto.tipo];
+  if (!tipo) throw errorConCodigo('photo', `tipo ${foto.tipo}`);
   const bytes = Utilities.base64Decode(String(foto.base64 || ''));
   if (!bytes.length) throw errorConCodigo('photo', 'foto vacía');
   if (bytes.length > MAX_FOTO_BYTES) throw errorConCodigo('photo', 'foto de más de 5 MB');
-  const nombre = String(foto.nombre || 'foto').replace(/[^\w.\- ]/g, '_').slice(0, 100);
-  return [Utilities.newBlob(bytes, foto.tipo, nombre)];
+  // Apps Script da los bytes con signo (-128..127): se pasan a 0..255 para compararlos.
+  const cabecera = bytes.slice(0, 12).map((byte) => byte & 0xff);
+  if (!tipo.esDeEsteTipo(cabecera)) throw errorConCodigo('photo', `el archivo no es una imagen ${tipo.extension}`);
+  // El nombre del adjunto lo pone el servidor según el tipo comprobado, no el que manda el navegador.
+  return [Utilities.newBlob(bytes, foto.tipo, `foto.${tipo.extension}`)];
 }
 
 function comprobarLimites() {
   if (MailApp.getRemainingDailyQuota() < 1) throw errorConCodigo('quota');
-  const cache = CacheService.getScriptCache();
-  const clave = `envios-${Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH')}`;
-  const enviados = Number(cache.get(clave) || 0);
-  if (enviados >= MAX_ENVIOS_POR_HORA) throw errorConCodigo('tooMany');
-  cache.put(clave, String(enviados + 1), 3600);
+  // El bloqueo evita que dos envíos a la vez lean el mismo contador y se salten el límite.
+  const bloqueo = LockService.getScriptLock();
+  if (!bloqueo.tryLock(10000)) throw errorConCodigo('tooMany', 'demasiados envíos a la vez');
+  try {
+    const cache = CacheService.getScriptCache();
+    const clave = `envios-${Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH')}`;
+    const enviados = Number(cache.get(clave) || 0);
+    if (enviados >= MAX_ENVIOS_POR_HORA) throw errorConCodigo('tooMany');
+    cache.put(clave, String(enviados + 1), 3600);
+  } finally {
+    bloqueo.releaseLock();
+  }
 }
 
 function escaparHtml(valor) {
