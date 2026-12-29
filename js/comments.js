@@ -289,8 +289,9 @@
     if (waitMs > 0) throw new ShownError(t('c.err.tooSoon', { n: Math.ceil(waitMs / 60000) }));
     try {
       const batch = state.db.batch();
-      batch.set(collection.doc(), { uid: state.user.uid, nombre, ...content, creado: FieldValue.serverTimestamp(), editado: null });
-      batch.set(state.db.collection('limites').doc(state.user.uid), { ultimo: FieldValue.serverTimestamp() });
+      const ref = collection.doc();
+      batch.set(ref, { uid: state.user.uid, nombre, ...content, creado: FieldValue.serverTimestamp(), editado: null });
+      batch.set(state.db.collection('limites').doc(state.user.uid), { ultimo: FieldValue.serverTimestamp(), comentario: ref.id });
       await batch.commit();
     } catch (error) {
       throw new ShownError(explainError(error, 'save'));
