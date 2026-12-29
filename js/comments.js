@@ -6,8 +6,17 @@
   const NetM = window.NetM;
   const { $, t } = NetM;
   const SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  // Huella de cada archivo del SDK: si alguien cambiara lo que sirve gstatic, el navegador no lo ejecutaría.
+  // Al subir de versión hay que recalcularlas (openssl dgst -sha384 -binary archivo | openssl base64 -A).
+  const SDK_INTEGRITY = {
+    'firebase-app-compat.js': 'sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1',
+    'firebase-auth-compat.js': 'sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj',
+    'firebase-firestore-compat.js': 'sha384-Ke0FJhH7LyRqDxZ0wt+/OXV38yfQVu7g9VPEEGjYmB4RVOY/ta04uecRhsMwT7V3'
+  };
   const COLLECTION = 'comentarios';
   const EDIT_WINDOW_MS = 15 * 60 * 1000;
+  // Tiempo mínimo entre dos comentarios de la misma cuenta (lo impone también firestore.rules).
+  const POST_INTERVAL_MS = 5 * 60 * 1000;
   const MAX_COMMENTS = 100;
   const DELETE_CONFIRM_MS = 4000;
   const REFRESH_MS = 30000;
@@ -52,10 +61,13 @@
     return node;
   }
 
-  function loadScript(src) {
+  function loadSdkFile(name) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
+      const src = `${SDK_BASE}${name}`;
       script.src = src;
+      script.integrity = SDK_INTEGRITY[name];
+      script.crossOrigin = 'anonymous';
       script.onload = resolve;
       script.onerror = () => reject(new Error(`No se ha podido cargar ${src}`));
       document.head.append(script);
@@ -64,8 +76,8 @@
 
   // El SDK solo se descarga si los comentarios están configurados.
   async function loadFirebase() {
-    await loadScript(`${SDK_BASE}firebase-app-compat.js`);
-    await Promise.all([loadScript(`${SDK_BASE}firebase-auth-compat.js`), loadScript(`${SDK_BASE}firebase-firestore-compat.js`)]);
+    await loadSdkFile('firebase-app-compat.js');
+    await Promise.all([loadSdkFile('firebase-auth-compat.js'), loadSdkFile('firebase-firestore-compat.js')]);
     const app = firebase.initializeApp(NetM.FIREBASE_CONFIG);
     state.auth = app.auth();
     state.db = app.firestore();
@@ -272,8 +284,14 @@
     // Se guarda el nombre exacto de la cuenta: las reglas de Firestore lo comparan con el de Google.
     // Si la cuenta no tiene nombre se guarda vacío y al mostrarlo sale "Usuario de Google".
     const nombre = state.user.displayName || '';
+    const lastPost = Math.max(0, ...state.comments.filter((item) => item.uid === state.user.uid).map((item) => item.creado.getTime()));
+    const waitMs = lastPost + POST_INTERVAL_MS - Date.now();
+    if (waitMs > 0) throw new ShownError(t('c.err.tooSoon', { n: Math.ceil(waitMs / 60000) }));
     try {
-      await collection.add({ uid: state.user.uid, nombre, ...content, creado: FieldValue.serverTimestamp(), editado: null });
+      const batch = state.db.batch();
+      batch.set(collection.doc(), { uid: state.user.uid, nombre, ...content, creado: FieldValue.serverTimestamp(), editado: null });
+      batch.set(state.db.collection('limites').doc(state.user.uid), { ultimo: FieldValue.serverTimestamp() });
+      await batch.commit();
     } catch (error) {
       throw new ShownError(explainError(error, 'save'));
     }

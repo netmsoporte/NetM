@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Seguridad: solo se cargan scripts, estilos y conexiones de los sitios de esta lista (GitHub Pages no deja
+       poner cabeceras, por eso va aquí). Si se añade un servicio externo, hay que añadirlo también aquí. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'sha256-PVgC12QenPbWcYCuPrH8rv1fGXU1WbCXdC7Y4/2h84o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com; frame-src https://netm-f6c44.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Huella de three.js (escena 3D): si el CDN sirviera otro archivo, el navegador no lo ejecutaría. -->
+  <script type="importmap">{"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk"}}</script>
   <title data-i18n="meta.title">NetM — Desarrollamos tu página web</title>
   <meta name="description" content="NetM es un estudio de diseño y desarrollo web. Creamos páginas web a medida, con animación 3D inmersiva, para comercios y eventos especiales." data-i18n-attr="content:meta.description">
   <meta name="theme-color" content="#050d1c">

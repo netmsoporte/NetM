@@ -20,6 +20,24 @@ service cloud.firestore {
         && data.nota is int && data.nota >= 1 && data.nota <= 10;
     }
 
+    // Último comentario de cada cuenta, para frenar el spam: una cuenta no puede publicar dos seguidos
+    // con menos de 5 minutos entre ellos. La web lo escribe en el mismo lote que el comentario.
+    function limitPath() {
+      return /databases/$(database)/documents/limites/$(request.auth.uid);
+    }
+
+    function respectsRateLimit() {
+      return (!exists(limitPath()) || get(limitPath()).data.ultimo < request.time - duration.value(5, 'm'))
+        && getAfter(limitPath()).data.ultimo == request.time;
+    }
+
+    match /limites/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ultimo'])
+        && request.resource.data.ultimo == request.time;
+    }
+
     match /comentarios/{comentarioId} {
       allow read: if true;
 
@@ -31,7 +49,8 @@ service cloud.firestore {
         && request.resource.data.nombre == request.auth.token.get('name', '')
         && request.resource.data.creado == request.time
         && request.resource.data.editado == null
-        && isValidContent(request.resource.data);
+        && isValidContent(request.resource.data)
+        && respectsRateLimit();
 
       // El autor solo puede cambiar el texto y la nota durante los 15 minutos siguientes a publicarlo.
       allow update: if isSignedIn()

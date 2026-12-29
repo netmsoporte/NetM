@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Seguridad: solo se cargan scripts, estilos y conexiones de los sitios de esta lista (GitHub Pages no deja
+       poner cabeceras, por eso va aquí). Si se añade un servicio externo, hay que añadirlo también aquí. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'sha256-PVgC12QenPbWcYCuPrH8rv1fGXU1WbCXdC7Y4/2h84o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com; frame-src https://netm-f6c44.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title data-i18n="legalPage.meta">Aviso legal, privacidad y cookies — NetM</title>
   <meta name="description" content="Aviso legal, política de privacidad y política de cookies de NetM, estudio de diseño y desarrollo web." data-i18n-attr="content:legalPage.description">
   <meta name="theme-color" content="#050d1c">
@@ -139,7 +143,7 @@
                   </tr>
                   <tr>
                     <td>Comentarios y opiniones</td>
-                    <td>Nombre de tu cuenta de Google, identificador interno, email de la cuenta (solo en el sistema de inicio de sesión), texto, nota y fecha.</td>
+                    <td>Nombre de tu cuenta de Google, identificador interno, email de la cuenta (solo en el sistema de inicio de sesión), texto, nota y fecha, y la hora de tu último comentario (para evitar el spam).</td>
                     <td>Publicar tu opinión en la web y permitirte editarla o borrarla.</td>
                     <td>Tu consentimiento al publicarla (art. 6.1.a RGPD).</td>
                     <td>Hasta que borres el comentario o lo retiremos. La cuenta de inicio de sesión se elimina si nos lo pides.</td>
@@ -255,7 +259,7 @@
                   </tr>
                   <tr>
                     <td>Comments and reviews</td>
-                    <td>Your Google account name, internal ID, account email (only in the sign-in system), text, score and date.</td>
+                    <td>Your Google account name, internal ID, account email (only in the sign-in system), text, score and date, plus the time of your last comment (to prevent spam).</td>
                     <td>Publishing your review on the website and letting you edit or delete it.</td>
                     <td>Your consent when you post it (art. 6.1.a GDPR).</td>
                     <td>Until you delete the comment or we remove it. The sign-in account is deleted if you ask us.</td>
@@ -370,7 +374,7 @@
                   </tr>
                   <tr>
                     <td>Iruzkinak eta iritziak</td>
-                    <td>Zure Google kontuaren izena, barne-identifikatzailea, kontuaren emaila (saio-hasierako sisteman soilik), testua, nota eta data.</td>
+                    <td>Zure Google kontuaren izena, barne-identifikatzailea, kontuaren emaila (saio-hasierako sisteman soilik), testua, nota eta data, eta zure azken iruzkinaren ordua (spama saihesteko).</td>
                     <td>Zure iritzia webgunean argitaratzea, eta hura editatzeko edo ezabatzeko aukera ematea.</td>
                     <td>Zure baimena, argitaratzean (DBEOren 6.1.a art.).</td>
                     <td>Iruzkina ezabatzen duzun arte edo guk kentzen dugun arte. Saio-hasierako kontua ezabatu egingo da hala eskatzen badiguzu.</td>

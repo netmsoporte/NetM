@@ -6,6 +6,10 @@
        con <base> todos los enlaces y archivos se buscan siempre desde la raíz de la web. -->
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Seguridad: solo se cargan scripts, estilos y conexiones de los sitios de esta lista (GitHub Pages no deja
+       poner cabeceras, por eso va aquí). Si se añade un servicio externo, hay que añadirlo también aquí. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'sha256-PVgC12QenPbWcYCuPrH8rv1fGXU1WbCXdC7Y4/2h84o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com; frame-src https://netm-f6c44.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title data-i18n="notFound.meta">Página no encontrada — NetM</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#050d1c">
